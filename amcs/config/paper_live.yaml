@@ -1,0 +1,250 @@
+run:
+  seed: 42
+  output_dir: artifacts
+  run_name_prefix: v5_dev_upgrade
+  schema_version: 5.0.0
+data:
+  market: btc_perp
+  bars_path: data/btc_perp_5m.csv
+  funding_path: data/btc_perp_funding_5m.csv
+  interval_minutes: 5
+  synthetic_if_missing: true
+  synthetic_years: 3
+  timezone: UTC
+features:
+  returns_windows:
+  - 1
+  - 3
+  - 12
+  realized_vol_window: 48
+  vol_of_vol_window: 96
+  trend_fast_window: 24
+  trend_slow_window: 96
+  liquidity_window: 48
+constitution:
+  max_abs_exposure: 1.0
+  max_daily_loss_pct: 0.03
+  max_drawdown_pct: 0.2
+  max_irreversible_prob: 0.35
+  drawdown_velocity_limit: 0.03
+  liquidity_danger_threshold: 0.9
+  novelty_emergency_threshold: 0.85
+  drift_emergency_threshold: 0.8
+  emergency_drawdown_rising_threshold: 0.005
+  shadow_mode_novelty_threshold: 0.95
+baselines:
+  vol_target:
+    target_vol: 0.02
+    k: 0.01
+    trend_weight: 1.0
+  drawdown_rule:
+    d1: 0.05
+    d2: 0.12
+    reduced_exposure: 0.3
+    hysteresis: 0.02
+  trend_confirm:
+    persistence_steps: 6
+    exposure_step: 0.2
+candidate:
+  latent_dim: 16
+  encoder_window: 64
+  controller_max_step: 0.25
+  controller_signal_scale: 4.0
+  uncertainty_baseline: 0.2
+  counterfactual_horizon: 8
+  counterfactual_samples: 12
+  tail_drawdown_threshold: 0.04
+  tail_risk_weight: 1.0
+  uncertainty_weight: 0.8
+  opportunity_weight: 0.35
+  u_critical: 0.85
+  min_confidence_to_increase: 0.6
+  uncertainty_decay_power: 1.5
+  alpha_enabled: true
+  alpha_trend_ema_slow_steps: 288
+  alpha_trend_smoothing: 0.2
+  alpha_carry_smoothing: 0.2
+  alpha_mean_reversion_window_steps: 288
+  alpha_chop_window_steps: 288
+  alpha_downside_window_steps: 288
+  alpha_downside_confidence_power: 1.5
+  alpha_skew_window_steps: 288
+  alpha_skew_asymmetry_enabled: true
+  alpha_vol_risk_premia_enabled: true
+  alpha_vol_risk_short_window_steps: 288
+  alpha_vol_risk_long_window_steps: 2016
+  alpha_funding_pressure_window_steps: 2016
+  alpha_funding_pressure_persistence_steps: 288
+  alpha_funding_pressure_enabled: true
+  alpha_vol_median_window_steps: 288
+  alpha_vol_rise_lookback_steps: 12
+  alpha_vol_filter_floor: 0.3
+  alpha_trend_weight: 0.5
+  alpha_carry_weight: 0.3
+  alpha_vol_weight: 0.2
+  alpha_mean_reversion_weight: 0.0
+  alpha_chop_weight: 0.0
+  alpha_downside_volatility_weight: 0.0
+  alpha_skew_asymmetry_weight: 0.0
+  alpha_vol_risk_premia_weight: 0.0
+  alpha_funding_pressure_weight: 0.0
+  alpha_maturation_enabled: true
+  memory_penalty_weight: 0.5
+  memory_lineage_glob: artifacts/*/base/candidate_amcs/lineage.jsonl
+  memory_similarity_threshold: 0.55
+  memory_top_k: 5
+  memory_prior_similarity_threshold: 0.55
+  memory_prior_failure_mode_blend: 0.55
+  memory_prior_tail_penalty_scale: 0.45
+  memory_prior_irreversibility_scale: 0.7
+  memory_prior_uncertainty_alpha: 0.5
+  memory_prior_mode_context_weight: 0.35
+  memory_prior_decay_weight_scale: 0.25
+  v4_enable_memory_retrieval_priors: true
+  num_regimes: 5
+  regime_temperature: 0.2
+  irreversible_prob_threshold: 0.35
+  irreversibility_weight: 1.2
+  reversibility_floor: 0.4
+  failure_mode_weights:
+    VOL_SHOCK: 0.55
+    LIQUIDITY_CASCADE: 1.1
+    FUNDING_SQUEEZE: 0.75
+    STRUCTURE_BREAK: 0.65
+    GRINDDOWN: 0.45
+    WHIPSAW: 0.3
+    SLOW_BLEED: 0.4
+    LIQUIDITY_CLIFF: 1.0
+    VOL_SPIKE: 0.5
+    CASCADE: 1.2
+    UNKNOWN: 0.2
+  exploration_budget_enabled: true
+  exploration_max_exposure: 0.08
+  exploration_u_low: 0.18
+  exploration_min_regime_confidence: 0.62
+  exploration_max_irreversibility: 0.22
+  exploration_require_nominal_immune: true
+  exploration_revoke_on_immune_trigger: true
+  exploration_single_shot: false
+  v4_enable_hierarchy_trajectory: true
+  trajectory_horizon: 6
+  trajectory_smooth_factor: 0.65
+  executor_pause_liquidity: 0.9
+  v4_enable_self_repair: true
+  self_repair_package_path: ''
+  v5_enable_failure_mode_differentiation: true
+  v5_enable_learning_value: true
+  v5_enable_opportunity_cost: true
+  v5_enable_scar_decay: true
+  v5_disable_failure_modes: false
+  v5_disable_learning_value: false
+  v5_disable_opportunity_cost: false
+  v5_disable_scar_decay: false
+  learning_value_beta: 0.14
+  learning_value_safe_u: 0.45
+  learning_value_safe_irreversibility: 0.15
+  opportunity_cost_weight: 0.18
+  calm_horizon_multiplier: 3
+  scar_decay_lambda_time: 0.04
+  scar_decay_lambda_heal: 0.25
+  scar_decay_min_weight: 0.1
+immune:
+  novelty_window: 512
+  calibration_window: 256
+  throttle_start: 0.75
+  throttle_full: 0.98
+  drift_threshold: 0.12
+  no_increase_uncertainty: 0.75
+  capital_preservation_uncertainty: 0.85
+  shadow_mode_uncertainty: 0.96
+  repeated_tail_window: 96
+  repeated_tail_count: 3
+  rising_drawdown_window: 12
+  rising_drawdown_threshold: 0.01
+  extreme_novelty_threshold: 0.95
+  low_regime_confidence_threshold: 0.45
+  quarantine_loss_threshold: 0.015
+recovery:
+  enabled: true
+  max_drawdown_recovery_threshold: 0.12
+  max_uncertainty: 0.2
+  max_irreversibility: 0.05
+  min_regime_confidence: 0.6
+  cooldown_steps: 500
+  target_exposure_cap: 0.06
+  ramp_rate: 0.002
+  wounded_threshold: 0.08
+  recovery_watermark: 0.05
+  probation_delay_time: 96
+  recovery_clean_time: 96
+  probation_exposure_scale: 0.5
+evaluation:
+  train_fraction: 0.6
+  val_fraction: 0.2
+  bootstrap_samples: 100
+  stress_vol_percentile: 0.9
+  stress_return_percentile: 0.1
+  stress_drawdown_threshold: 0.04
+  stress_irr_threshold: 0.35
+  derisk_exposure_threshold: 0.3
+  derisk_lookback_steps: 36
+  rerisk_exposure_epsilon: 0.005
+  rerisk_k_consecutive: 6
+  stress_end_cooldown_steps: 6
+  safe_regime_conf_min: 0.6
+  safe_irr_max: 0.15
+  pass_criteria:
+    min_event_win_rate: 0.6
+    min_uncertainty_auc: 0.62
+    max_churn_factor: 1.35
+    min_uncertainty_override_rate: 0.02
+    min_immune_intervention_rate: 0.01
+    min_memory_feedback_effect: 0.0
+    require_tail_prob_beats_baseline: true
+    require_irreversible_beats_baseline: true
+    min_regime_behavior_change_score: 0.02
+    min_learning_focus_effectiveness: 0.0
+    min_memory_anticipation_gain: 0.0
+models:
+  perception:
+    epochs: 4
+    batch_size: 64
+    lr: 0.001
+    dropout: 0.1
+  world_model:
+    epochs: 4
+    batch_size: 64
+    lr: 0.001
+adversarial:
+  enabled: false
+  shock_multipliers:
+  - 1.5
+  - 2.0
+  shock_prob: 0.01
+  shock_duration_steps: 6
+v5:
+  arena: btc_perp_5m
+  top_windows: 3
+  memory_pairs: 3
+  near_death_top_k: 5
+  max_rows: 12000
+
+paper_live:
+  frozen_advisors:
+  - trend
+  - carry
+  - vol
+  - mean_reversion
+  - chop_detector
+  - downside_volatility
+  - vol_risk_premia
+  - skew_asymmetry
+  - funding_pressure
+  mode: polling
+  checkpoint_every_steps: 12
+  max_backfill_days: 7
+  poll_seconds: 15.0
+  state_dir: ./state
+  artifact_root: ./artifacts/amcs_paper_live
+  health_http_enabled: false
+  health_port: 8000

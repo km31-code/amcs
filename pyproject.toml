@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amcs"
+version = "0.1.0"
+description = "Autonomous Market Control System verification-first scaffold"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pydantic>=2.6",
+  "pyyaml>=6.0",
+  "torch>=2.2",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["amcs*"]
+
+[tool.setuptools.package-data]
+amcs = [
+  "config/*.yaml",
+  "config/**/*.yaml",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["amcs/tests"]
+addopts = "-q"

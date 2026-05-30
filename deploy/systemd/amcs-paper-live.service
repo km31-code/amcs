@@ -1,0 +1,23 @@
+[Unit]
+Description=AMCS Paper Live Daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=amcs
+Group=amcs
+WorkingDirectory=/opt/amcs
+EnvironmentFile=/etc/amcs/amcs.env
+ExecStart=/opt/amcs/.venv/bin/python -m amcs.cli.run_paper_live_daemon --config /opt/amcs/amcs/config/paper_live.yaml --symbol BTCUSDT --bar_interval 5m --exchange binance --mode polling --state_dir /var/lib/amcs/state --artifact_dir /var/lib/amcs/artifacts/paper_live --alerts ${AMCS_ALERTS} --telegram_bot_token ${TELEGRAM_BOT_TOKEN} --telegram_chat_id ${TELEGRAM_CHAT_ID} --smtp_host ${SMTP_HOST} --smtp_port ${SMTP_PORT} --smtp_username ${SMTP_USERNAME} --smtp_password ${SMTP_PASSWORD} --smtp_from ${SMTP_FROM} --smtp_to ${SMTP_TO} --smtp_starttls ${SMTP_STARTTLS} --dry_run true --checkpoint_every_steps 12 --poll_seconds 15
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/amcs /var/log/amcs
+StandardOutput=append:/var/log/amcs/paper-live.log
+StandardError=append:/var/log/amcs/paper-live.err.log
+
+[Install]
+WantedBy=multi-user.target

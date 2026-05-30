@@ -1,0 +1,23 @@
+{
+  "components": {
+    "calibrator": {
+      "artifact_hash": "4d285043380b2b075901460b117121a57d70208ebc15d536bc70d288421eb753",
+      "artifact_path": "artifacts/v4_pressure_test/20260210_054153/results/run_self_repair_post/self_repair_training/calibrator_package.json"
+    },
+    "failure_mode": {
+      "artifact_hash": "c221c541561fb0e99c163bb53c79f9793fe49981723420fb9039de2dfc84a2dc",
+      "artifact_path": "artifacts/v4_pressure_test/20260210_054153/results/run_self_repair_post/self_repair_training/failure_mode_package.json"
+    }
+  },
+  "created_at": "2026-02-10T05:45:57.416181+00:00",
+  "metadata": {
+    "rows": 245,
+    "run_root": "artifacts/v4_pressure_test/20260210_054153",
+    "train_windows": [
+      "event_2",
+      "event_3"
+    ]
+  },
+  "package_hash": "abfbc4d2b41a19fcae119198f9045da8dd6d27f348628c11303c128e273c7a57",
+  "package_name": "amcs_v4_self_repair_pressure"
+}

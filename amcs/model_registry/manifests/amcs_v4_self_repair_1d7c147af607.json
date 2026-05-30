@@ -1,0 +1,21 @@
+{
+  "components": {
+    "calibrator": {
+      "artifact_hash": "c3a1f2a8336100088458353fb92363f10e9a8634a726ceace318deed5bfc2760",
+      "artifact_path": "artifacts/v4_pipeline_20260210_044830/self_repair/calibrator_package.json"
+    },
+    "failure_mode": {
+      "artifact_hash": "adb26ec14899fd56e1e264ecb1768e91c0a2b9d6556d0457728ccda076d5f89e",
+      "artifact_path": "artifacts/v4_pipeline_20260210_044830/self_repair/failure_mode_package.json"
+    }
+  },
+  "created_at": "2026-02-10T04:56:23.413511+00:00",
+  "metadata": {
+    "config_hash": "a53cab5ec9a69620",
+    "near_death_events": 1,
+    "rows": 39903,
+    "run_root": "artifacts/v4_pipeline_20260210_044830"
+  },
+  "package_hash": "1d7c147af607cb46207fe95c61cf1e5d716181b36ba42fd0dcd660bfd1776529",
+  "package_name": "amcs_v4_self_repair"
+}

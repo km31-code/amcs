@@ -1,0 +1,17 @@
+market: btc_perp
+symbol: BTC/USDT:PERP
+exchange: synthetic_or_file
+contract_type: perpetual
+currency: USDT
+bar_interval: 5m
+fields:
+  required:
+    - timestamp
+    - open
+    - high
+    - low
+    - close
+    - volume
+  optional:
+    - funding_rate
+    - bid_ask_spread

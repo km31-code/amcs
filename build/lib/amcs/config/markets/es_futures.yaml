@@ -1,0 +1,16 @@
+market: es_futures
+symbol: ES
+exchange: cme_or_file
+contract_type: futures
+currency: USD
+bar_interval: 5m
+fields:
+  required:
+    - timestamp
+    - open
+    - high
+    - low
+    - close
+    - volume
+  optional:
+    - bid_ask_spread
